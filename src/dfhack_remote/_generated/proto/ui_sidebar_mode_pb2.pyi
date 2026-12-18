@@ -1,0 +1,118 @@
+from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
+from google.protobuf import descriptor as _descriptor
+from typing import ClassVar as _ClassVar
+
+DESCRIPTOR: _descriptor.FileDescriptor
+
+class ui_sidebar_mode(int, metaclass=_enum_type_wrapper.EnumTypeWrapper):
+    __slots__ = ()
+    Default: _ClassVar[ui_sidebar_mode]
+    Squads: _ClassVar[ui_sidebar_mode]
+    DesignateMine: _ClassVar[ui_sidebar_mode]
+    DesignateRemoveRamps: _ClassVar[ui_sidebar_mode]
+    DesignateUpStair: _ClassVar[ui_sidebar_mode]
+    DesignateDownStair: _ClassVar[ui_sidebar_mode]
+    DesignateUpDownStair: _ClassVar[ui_sidebar_mode]
+    DesignateUpRamp: _ClassVar[ui_sidebar_mode]
+    DesignateChannel: _ClassVar[ui_sidebar_mode]
+    DesignateGatherPlants: _ClassVar[ui_sidebar_mode]
+    DesignateRemoveDesignation: _ClassVar[ui_sidebar_mode]
+    DesignateSmooth: _ClassVar[ui_sidebar_mode]
+    DesignateCarveTrack: _ClassVar[ui_sidebar_mode]
+    DesignateEngrave: _ClassVar[ui_sidebar_mode]
+    DesignateCarveFortification: _ClassVar[ui_sidebar_mode]
+    Stockpiles: _ClassVar[ui_sidebar_mode]
+    Build: _ClassVar[ui_sidebar_mode]
+    QueryBuilding: _ClassVar[ui_sidebar_mode]
+    Orders: _ClassVar[ui_sidebar_mode]
+    OrdersForbid: _ClassVar[ui_sidebar_mode]
+    OrdersRefuse: _ClassVar[ui_sidebar_mode]
+    OrdersWorkshop: _ClassVar[ui_sidebar_mode]
+    OrdersZone: _ClassVar[ui_sidebar_mode]
+    BuildingItems: _ClassVar[ui_sidebar_mode]
+    ViewUnits: _ClassVar[ui_sidebar_mode]
+    LookAround: _ClassVar[ui_sidebar_mode]
+    DesignateItemsClaim: _ClassVar[ui_sidebar_mode]
+    DesignateItemsForbid: _ClassVar[ui_sidebar_mode]
+    DesignateItemsMelt: _ClassVar[ui_sidebar_mode]
+    DesignateItemsUnmelt: _ClassVar[ui_sidebar_mode]
+    DesignateItemsDump: _ClassVar[ui_sidebar_mode]
+    DesignateItemsUndump: _ClassVar[ui_sidebar_mode]
+    DesignateItemsHide: _ClassVar[ui_sidebar_mode]
+    DesignateItemsUnhide: _ClassVar[ui_sidebar_mode]
+    DesignateChopTrees: _ClassVar[ui_sidebar_mode]
+    DesignateToggleEngravings: _ClassVar[ui_sidebar_mode]
+    DesignateToggleMarker: _ClassVar[ui_sidebar_mode]
+    Hotkeys: _ClassVar[ui_sidebar_mode]
+    DesignateTrafficHigh: _ClassVar[ui_sidebar_mode]
+    DesignateTrafficNormal: _ClassVar[ui_sidebar_mode]
+    DesignateTrafficLow: _ClassVar[ui_sidebar_mode]
+    DesignateTrafficRestricted: _ClassVar[ui_sidebar_mode]
+    Zones: _ClassVar[ui_sidebar_mode]
+    ZonesPenInfo: _ClassVar[ui_sidebar_mode]
+    ZonesPitInfo: _ClassVar[ui_sidebar_mode]
+    ZonesHospitalInfo: _ClassVar[ui_sidebar_mode]
+    ZonesGatherInfo: _ClassVar[ui_sidebar_mode]
+    DesignateRemoveConstruction: _ClassVar[ui_sidebar_mode]
+    DepotAccess: _ClassVar[ui_sidebar_mode]
+    NotesPoints: _ClassVar[ui_sidebar_mode]
+    NotesRoutes: _ClassVar[ui_sidebar_mode]
+    Burrows: _ClassVar[ui_sidebar_mode]
+    Hauling: _ClassVar[ui_sidebar_mode]
+    ArenaWeather: _ClassVar[ui_sidebar_mode]
+    ArenaTrees: _ClassVar[ui_sidebar_mode]
+Default: ui_sidebar_mode
+Squads: ui_sidebar_mode
+DesignateMine: ui_sidebar_mode
+DesignateRemoveRamps: ui_sidebar_mode
+DesignateUpStair: ui_sidebar_mode
+DesignateDownStair: ui_sidebar_mode
+DesignateUpDownStair: ui_sidebar_mode
+DesignateUpRamp: ui_sidebar_mode
+DesignateChannel: ui_sidebar_mode
+DesignateGatherPlants: ui_sidebar_mode
+DesignateRemoveDesignation: ui_sidebar_mode
+DesignateSmooth: ui_sidebar_mode
+DesignateCarveTrack: ui_sidebar_mode
+DesignateEngrave: ui_sidebar_mode
+DesignateCarveFortification: ui_sidebar_mode
+Stockpiles: ui_sidebar_mode
+Build: ui_sidebar_mode
+QueryBuilding: ui_sidebar_mode
+Orders: ui_sidebar_mode
+OrdersForbid: ui_sidebar_mode
+OrdersRefuse: ui_sidebar_mode
+OrdersWorkshop: ui_sidebar_mode
+OrdersZone: ui_sidebar_mode
+BuildingItems: ui_sidebar_mode
+ViewUnits: ui_sidebar_mode
+LookAround: ui_sidebar_mode
+DesignateItemsClaim: ui_sidebar_mode
+DesignateItemsForbid: ui_sidebar_mode
+DesignateItemsMelt: ui_sidebar_mode
+DesignateItemsUnmelt: ui_sidebar_mode
+DesignateItemsDump: ui_sidebar_mode
+DesignateItemsUndump: ui_sidebar_mode
+DesignateItemsHide: ui_sidebar_mode
+DesignateItemsUnhide: ui_sidebar_mode
+DesignateChopTrees: ui_sidebar_mode
+DesignateToggleEngravings: ui_sidebar_mode
+DesignateToggleMarker: ui_sidebar_mode
+Hotkeys: ui_sidebar_mode
+DesignateTrafficHigh: ui_sidebar_mode
+DesignateTrafficNormal: ui_sidebar_mode
+DesignateTrafficLow: ui_sidebar_mode
+DesignateTrafficRestricted: ui_sidebar_mode
+Zones: ui_sidebar_mode
+ZonesPenInfo: ui_sidebar_mode
+ZonesPitInfo: ui_sidebar_mode
+ZonesHospitalInfo: ui_sidebar_mode
+ZonesGatherInfo: ui_sidebar_mode
+DesignateRemoveConstruction: ui_sidebar_mode
+DepotAccess: ui_sidebar_mode
+NotesPoints: ui_sidebar_mode
+NotesRoutes: ui_sidebar_mode
+Burrows: ui_sidebar_mode
+Hauling: ui_sidebar_mode
+ArenaWeather: ui_sidebar_mode
+ArenaTrees: ui_sidebar_mode
