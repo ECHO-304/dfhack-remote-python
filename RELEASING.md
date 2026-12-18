@@ -9,7 +9,8 @@
    Trusted Publishing. Use project `dfhack-remote`, the actual GitHub owner and
    repository, workflow filename `publish.yml`, and the corresponding environment.
    A new project needs a pending publisher. No upload token is stored in GitHub.
-3. Set Source and Issues URLs in `pyproject.toml` after the repository URL is known.
+3. For the first release, replace the pre-release install note in `README.md` with
+   `python -m pip install dfhack-remote` and `uv add dfhack-remote` before building.
 
 ## Each release
 

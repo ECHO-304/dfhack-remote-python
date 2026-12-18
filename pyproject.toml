@@ -29,6 +29,9 @@ dependencies = [
 ]
 
 [project.urls]
+Source = "https://github.com/ECHO-304/dfhack-remote-python"
+Issues = "https://github.com/ECHO-304/dfhack-remote-python/issues"
+Changelog = "https://github.com/ECHO-304/dfhack-remote-python/blob/main/CHANGELOG.md"
 "DFHack Protocol Docs" = "https://docs.dfhack.org/en/stable/docs/dev/Remote.html"
 "DFHack Upstream" = "https://github.com/DFHack/dfhack"
 

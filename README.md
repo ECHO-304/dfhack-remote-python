@@ -1,23 +1,35 @@
 # DFHack Remote for Python
 
-Read a running Dwarf Fortress game from Python, run DFHack commands, or call
-plugin RPCs. Start with a short script and use the same methods with `asyncio`
-when you need a long-running client.
+[![Tests](https://github.com/ECHO-304/dfhack-remote-python/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/ECHO-304/dfhack-remote-python/actions/workflows/test.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB)](https://github.com/ECHO-304/dfhack-remote-python/blob/main/pyproject.toml)
+[![License: MIT and Zlib](https://img.shields.io/badge/license-MIT%20%2B%20Zlib-26734D)](https://github.com/ECHO-304/dfhack-remote-python#license)
 
-This is an independent community client for the [DFHack remote interface](https://docs.dfhack.org/en/stable/docs/dev/Remote.html).
-It requires Python 3.12+ and only one runtime dependency, `protobuf`. The package
-includes generated messages and type hints. You do not need a compiler or an
-extra game plugin to query the core version.
+Read a Dwarf Fortress map, run DFHack commands, or call Lua from Python.
+Use the synchronous client for scripts or the same typed methods with `asyncio`.
+
+This independent community client implements the [DFHack remote interface](https://docs.dfhack.org/en/stable/docs/dev/Remote.html).
+It includes generated Protobuf bindings and type hints. Its only runtime
+dependency is `protobuf`.
 
 ## Install
 
-From a checkout, run `uv sync --locked` and use `uv run python` for the examples.
-For a published release, use `pip install dfhack-remote` or `uv add dfhack-remote`.
+The first PyPI release is in preparation. With Python 3.12+ and Git installed,
+run this in a virtual environment to install from the `main` branch.
 
-Start Dwarf Fortress with DFHack. Leave the server on localhost. The first
-example works at the title screen, before you load a fortress.
+```sh
+python -m pip install "git+https://github.com/ECHO-304/dfhack-remote-python.git@main"
+```
+
+With [uv](https://docs.astral.sh/uv/), add the client to a project instead.
+
+```sh
+uv add "git+https://github.com/ECHO-304/dfhack-remote-python.git@main"
+```
 
 ## Read the game version
+
+Start Dwarf Fortress with [DFHack](https://github.com/DFHack/dfhack).
+This example works at the title screen with no fortress loaded.
 
 ```python
 from dfhack_remote import SyncDFHackClient
@@ -55,8 +67,12 @@ async def main() -> None:
 asyncio.run(main())
 ```
 
-Both examples are available as runnable scripts in [examples](examples).
-For a one-off async call, await the method before accessing its `.value`.
+From a checkout, you can run either script directly with uv.
+
+| Script | Command |
+| --- | --- |
+| [Game and DFHack versions](https://github.com/ECHO-304/dfhack-remote-python/blob/main/examples/versions.py) | `uv run --locked python examples/versions.py` |
+| [Fortress map size](https://github.com/ECHO-304/dfhack-remote-python/blob/main/examples/map-info.py) | `uv run --locked python examples/map-info.py` |
 
 ## Choose an interface
 
@@ -126,6 +142,6 @@ tests before adopting a new tag.
 
 ## License
 
-The Python client is [MIT licensed](LICENSE). Generated bindings and method
+The Python client is [MIT licensed](https://github.com/ECHO-304/dfhack-remote-python/blob/main/LICENSE). Generated bindings and method
 stubs derive from DFHack's Zlib-licensed definitions. See
-[third-party notices](THIRD_PARTY_LICENSES).
+[third-party notices](https://github.com/ECHO-304/dfhack-remote-python/blob/main/THIRD_PARTY_LICENSES).
