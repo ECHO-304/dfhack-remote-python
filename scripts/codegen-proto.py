@@ -13,6 +13,7 @@ import importlib
 import io
 import os
 import re
+import shutil
 import sys
 import tempfile
 import urllib.request
@@ -510,6 +511,35 @@ def verify_pyproject_protobuf_pin(gencode_version: tuple[int, int, int]) -> None
         )
 
 
+def install_bindings(staged: Path) -> None:
+    """Swap in validated bindings, restoring the old package if the swap fails."""
+    previous = staged.parent / "previous"
+    candidate = staged
+    if os.name == "nt":
+        # A rename on Windows can preserve the private temporary directory's ACL.
+        # Create a sibling of the destination so new files inherit the package ACL.
+        candidate = GENERATED_DIR.with_name(f".{staged.parent.name}")
+        candidate.mkdir()
+
+    try:
+        if candidate != staged:
+            shutil.copytree(
+                staged, candidate, dirs_exist_ok=True, ignore=shutil.ignore_patterns("__pycache__")
+            )
+        if GENERATED_DIR.exists():
+            GENERATED_DIR.rename(previous)
+        try:
+            candidate.rename(GENERATED_DIR)
+        except BaseException:
+            if previous.exists():
+                previous.rename(GENERATED_DIR)
+            raise
+    except BaseException:
+        if candidate != staged:
+            shutil.rmtree(candidate)
+        raise
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Generate Python protobuf bindings and stubs from DFHack.")
     parser.add_argument("--tag", default=DEFAULT_TAG, help=f"DFHack release tag (default: {DEFAULT_TAG})")
@@ -560,15 +590,7 @@ def main() -> None:
         )
 
         # All generation and validation happens before touching the installed bindings.
-        previous = Path(tmp) / "previous"
-        if GENERATED_DIR.exists():
-            GENERATED_DIR.rename(previous)
-        try:
-            staged.rename(GENERATED_DIR)
-        except BaseException:
-            if previous.exists():
-                previous.rename(GENERATED_DIR)
-            raise
+        install_bindings(staged)
 
     total_rpcs = sum(len(p.rpcs) for p in plugins)
     ver_str = ".".join(str(v) for v in gencode_version)
