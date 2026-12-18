@@ -1,33 +1,29 @@
 # DFHack Remote for Python
 
+[![PyPI](https://img.shields.io/pypi/v/dfhack-remote.svg)](https://pypi.org/project/dfhack-remote/)
 [![Tests](https://github.com/ECHO-304/dfhack-remote-python/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/ECHO-304/dfhack-remote-python/actions/workflows/test.yml)
 [![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-3776AB)](https://github.com/ECHO-304/dfhack-remote-python/blob/main/pyproject.toml)
 [![License: MIT and Zlib](https://img.shields.io/badge/license-MIT%20%2B%20Zlib-26734D)](https://github.com/ECHO-304/dfhack-remote-python#license)
 
+**dfhack-remote** is an independent Python client for the
+[DFHack remote interface](https://docs.dfhack.org/en/stable/docs/dev/Remote.html).
 Read a Dwarf Fortress map, run DFHack commands, or call Lua from Python.
-Use the synchronous client for scripts or the same typed methods with `asyncio`.
 
-This independent community client implements the [DFHack remote interface](https://docs.dfhack.org/en/stable/docs/dev/Remote.html).
-It includes generated Protobuf bindings and type hints. Its only runtime
-dependency is `protobuf`.
+- The synchronous and `asyncio` clients expose the same **52 typed RPC methods**
+  (14 Core and 38 RemoteFortressReader).
+- The package includes generated bindings and depends only on `protobuf` at runtime.
+- All 52 method signatures were checked against **DFHack 53.18-r1** on Windows.
 
 ## Install
 
-Use Python 3.12 or later. Until the first release is available on PyPI,
-use the GitHub command below. For published releases, run this in a virtual
-environment.
+Use Python 3.12 or later. In a virtual environment, install the
+[PyPI package](https://pypi.org/project/dfhack-remote/) with pip.
 
 ```sh
 python -m pip install dfhack-remote
 ```
 
 For a project managed with [uv](https://docs.astral.sh/uv/), run `uv add dfhack-remote`.
-
-To install the latest code from GitHub, you also need Git.
-
-```sh
-python -m pip install "git+https://github.com/ECHO-304/dfhack-remote-python.git@main"
-```
 
 ## Read the game version
 
@@ -40,6 +36,13 @@ from dfhack_remote import SyncDFHackClient
 with SyncDFHackClient() as client:
     print("Dwarf Fortress", client.core.get_df_version().value)
     print("DFHack", client.core.get_version().value)
+```
+
+**Example output on Windows**
+
+```text
+Dwarf Fortress v0.53.18 win64 STEAM
+DFHack 53.18-r1
 ```
 
 The client connects to `127.0.0.1:5000` by default. Pass `host=` and `port=`
@@ -125,6 +128,14 @@ Bindings come from DFHack **53.17-r2**. The included 52 Core and
 RemoteFortressReader signatures also bound successfully on **53.18-r1**.
 A successful bind verifies method signatures. Individual plugin behavior,
 Lua APIs and game data can change between versions.
+
+To try the latest development version, install from `main` with Git and pip.
+
+```sh
+python -m pip install "git+https://github.com/ECHO-304/dfhack-remote-python.git@main"
+```
+
+To work on the client, run these commands from a checkout.
 
 ```sh
 uv sync --locked
