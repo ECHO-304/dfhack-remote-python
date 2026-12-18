@@ -1,8 +1,9 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0
 
 - Provide synchronous and asynchronous clients for DFHack's TCP interface.
-- Include typed Core and RemoteFortressReader bindings generated from 53.17-r2.
+- Include typed Core and RemoteFortressReader bindings generated from DFHack 53.17-r2.
+  All 52 RPC signatures were verified against DFHack 53.18-r1 on Windows.
 - Support text callbacks, console commands, Lua JSON results and scoped suspension.
 - Handle fragmented frames, timeouts, cancellation and reconnection without replaying commands.

@@ -13,17 +13,20 @@ dependency is `protobuf`.
 
 ## Install
 
-The first PyPI release is in preparation. With Python 3.12+ and Git installed,
-run this in a virtual environment to install from the `main` branch.
+Use Python 3.12 or later. Until the first release is available on PyPI,
+use the GitHub command below. For published releases, run this in a virtual
+environment.
+
+```sh
+python -m pip install dfhack-remote
+```
+
+For a project managed with [uv](https://docs.astral.sh/uv/), run `uv add dfhack-remote`.
+
+To install the latest code from GitHub, you also need Git.
 
 ```sh
 python -m pip install "git+https://github.com/ECHO-304/dfhack-remote-python.git@main"
-```
-
-With [uv](https://docs.astral.sh/uv/), add the client to a project instead.
-
-```sh
-uv add "git+https://github.com/ECHO-304/dfhack-remote-python.git@main"
 ```
 
 ## Read the game version

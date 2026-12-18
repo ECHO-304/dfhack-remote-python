@@ -9,8 +9,6 @@
    Trusted Publishing. Use project `dfhack-remote`, the actual GitHub owner and
    repository, workflow filename `publish.yml`, and the corresponding environment.
    A new project needs a pending publisher. No upload token is stored in GitHub.
-3. For the first release, replace the pre-release install note in `README.md` with
-   `python -m pip install dfhack-remote` and `uv add dfhack-remote` before building.
 
 ## Each release
 
@@ -19,7 +17,8 @@
 2. After CI passes on main, tag the reviewed commit as `v<version>` and push that tag.
 3. Run **Publish** manually on that tag to upload to TestPyPI. A branch selection
    skips publication. Inspect both artifacts and test the wheel in a clean environment.
-4. Publish a GitHub Release for the same tag to upload to production PyPI.
+4. After explicit release approval, publish a GitHub Release for the same tag.
+   Review and approve the pending `pypi` deployment in GitHub Actions.
    This also applies to published prereleases. Select a prerelease version in the
    package metadata if appropriate. Never move a released tag or reuse a version.
 
