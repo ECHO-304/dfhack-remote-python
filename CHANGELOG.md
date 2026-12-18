@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.0.post1
+
+- Correct the PyPI installation instructions and move the Git install command to the development section.
+- Show typed RPC coverage and example output. The client code and dependencies are unchanged.
+
 ## 0.1.0
 
 - Provide synchronous and asynchronous clients for DFHack's TCP interface.

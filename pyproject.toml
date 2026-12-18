@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "dfhack-remote"
-version = "0.1.0"
+version = "0.1.0.post1"
 description = "Modern, typed async and sync Python RPC client for DFHack (Dwarf Fortress)"
 readme = "README.md"
 requires-python = ">=3.12"
